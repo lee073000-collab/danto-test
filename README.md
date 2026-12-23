@@ -16,3 +16,7 @@
 ## 배포 전 바꿀 것
 - 사이트 주소: danto-test.vercel.app (도메인 연결 시 모든 html에서 교체)
 - `CONTACT-EMAIL` (privacy.html)
+
+## 결과 상세 글
+- 각 js 끝의 `MORE` = { 결과id: [자세히, 이런 장면, 좋은 점, 조심할 점] }
+- 같은 해설을 html 의 `<section class="guide">` 에도 넣는다 (검색·광고 심사용). 문구를 고치면 둘 다 고친다.

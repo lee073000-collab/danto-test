@@ -28,7 +28,15 @@ document.documentElement.style.setProperty('--accent', META.color);
 const PALETTE = ['#ffd9e2','#ffe2c4','#fff0a8','#dcf5bd','#c6f1e2','#cde8ff','#e3dbff','#f9d6f4'];
 const tone = key => PALETTE[parseInt(key, 2)];
 let answers = [], current = null, shotURL = '', shotBlob = null, locked = false;
-const show = id => document.querySelectorAll('.screen').forEach(s => { s.classList.toggle('on', s.id === id); s.scrollTop = 0; });
+const show = id => {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  document.body.dataset.screen = id;   // 문제 푸는 중에는 광고·안내 숨김
+  window.scrollTo(0, 0);
+};
+const detailHTML = r => {
+  const m = typeof MORE !== 'undefined' && MORE[r.id];
+  return m ? `<div class="box detail"><h3>자세히 보면</h3><p>${m[0]}</p><h3>이런 장면</h3><p class="scene">${m[1]}</p><h3>이건 좋음</h3><p>${m[2]}</p><h3>이건 조심</h3><p>${m[3]}</p></div>` : '';
+};
 const baseURL = () => location.href.split(/[?#]/)[0];
 /* 영수증은 답 전체를 주소의 # 뒤에 담음 (# 뒤는 서버로 전송되지 않음) */
 const resultURL = () => baseURL() + (META.receipt ? '#a=' + answers.join('') : '?r=' + RESULTS[current].id);
@@ -89,7 +97,8 @@ function showResult(key, shared){
     <button class="btn ${shared?'light':'primary'}" data-act="share">공유하기</button>
     <div class="row"><button class="btn light" data-act="save">결과 이미지 저장하기</button><button class="btn light" data-act="copy">링크 복사</button></div>
     ${shared ? '' : '<button class="again" data-act="retry">다시 테스트하기</button>'}
-    <a class="home" href="/">다른 테스트 하러 가기</a>`;
+    ${detailHTML(r)}
+    <a class="btn more" href="/">다른 테스트 더 하러 가기 👉</a>`;
   show('result');
   shotURL = ''; shotBlob = null;
   makeImage();

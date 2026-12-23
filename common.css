@@ -104,3 +104,37 @@ footer a,a.plain{color:inherit}
 .receipt h2{color:var(--accent)}
 .item{border:0;border-radius:14px;margin-bottom:10px;padding:18px;background:color-mix(in srgb,var(--t) 13%,#fff)}
 .item b{color:color-mix(in srgb,var(--t) 70%,#000)}
+
+/* 목록 아이콘 · HOT 뱃지 · 결과 화면 더 하기 버튼 */
+.item{display:flex;align-items:center;gap:14px;padding:16px}
+.item i{flex:none;width:48px;height:48px;border-radius:14px;background:var(--t);display:grid;place-items:center}
+.item i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.item b em{letter-spacing:.02em;display:inline-block;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#ff3b30;border-radius:20px;padding:3px 8px;margin-left:4px;vertical-align:2px;white-space:nowrap}
+.more{display:block;text-align:center;text-decoration:none;background:#141414;color:#fff;margin-top:8px}
+
+/* 광고는 고정하지 않고 페이지 맨 위·맨 아래에 두어 스크롤과 함께 움직임 */
+#app{height:auto;min-height:100vh;min-height:100dvh}
+main{display:flex;flex-direction:column;min-height:0}
+.screen{position:static;flex:1 0 auto;overflow:visible}
+.scroll{overflow:visible}
+.ad{flex:0 0 var(--ad-h)}
+#ad-bottom{margin-top:40px}
+body[data-screen=quiz] .ad,body[data-screen=loading] .ad{display:none}
+body[data-screen=quiz] .guide,body[data-screen=loading] .guide,body[data-screen=result] .guide{display:none}
+#start{min-height:calc(100dvh - 40px)}
+#quiz{min-height:100dvh}
+.detail{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+.detail h3{font-size:14px;margin-top:16px;color:var(--accent)}
+.detail p{margin-top:4px}
+.receipt+.box .detail{border:0;margin:0}
+.guide{padding:32px 24px 8px;border-top:8px solid var(--soft);font-size:14px;line-height:1.75}
+.guide h2{font-size:18px;margin-bottom:8px}
+.guide summary{cursor:pointer;font-weight:700;padding:14px 0}
+.guide h3{font-size:15px;margin-top:22px}
+
+/* 결과 상세 해설 */
+.detail{flex:none;background:var(--soft);margin:12px 0 4px;padding:20px 18px}
+.detail h3{font-size:14px;color:var(--accent);margin:18px 0 6px}
+.detail h3:first-child{margin-top:0}
+.detail .scene{background:#fff;border-radius:10px;padding:12px 14px}
+#start p{white-space:pre-line;line-height:1.65}

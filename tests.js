@@ -1,11 +1,13 @@
-/* 메인 목록. 새 테스트 = 폴더 추가 + 여기 맨 위에 한 줄 */
+/* 메인 목록. 새 테스트 = 폴더 추가 + 여기 맨 위에 한 줄 (icon: 24x24 SVG 선 경로, hot:true 면 HOT 뱃지) */
 const TESTS = [
-  {slug:'drink', color:'#c2650a', title:'술자리에서 내 유형', desc:'성인용 · 안주 킬러인가 귀가 닌자인가'},
-  {slug:'some', color:'#ff3d74', title:'내가 썸 말아먹는 이유', desc:'연애 · 왜 항상 거기서 끝날까'},
-  {slug:'katok', color:'#ff7a1a', title:'연애할 때 내 카톡 유형', desc:'연애 · 알림 요정인가 비행기 모드인가'},
-  {slug:'crush', color:'#8b4dff', title:'짝사랑할 때 내 유형', desc:'연애 · 티 안 난다고 생각하지?'},
-  {slug:'receipt', color:'#0c9a6c', title:'2026 인생 영수증', desc:'올해 뭐 하고 살았는지 계산해 드림'},
-  {slug:'jachi', color:'#0c93b8', title:'자취방 생존 유형 테스트', desc:'너 자취하면 며칠 버팀?'},
-  {slug:'resolution', color:'#3366ff', title:'2027 나의 작심삼일 유형', desc:'1년권 끊기 전에 이것부터'},
-  {slug:'danto', color:'#ee4b36', title:'단톡방에서 나는 무슨 유형?', desc:'너 때문에 알림 끈 친구가 있을 수도'}
+  {slug:'geotba', icon:'M5 11a5 5 0 0 1 3-9 6 6 0 0 1 8 0 5 5 0 0 1 3 9v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM12 17s-3-2-3-4a1.6 1.6 0 0 1 3-1 1.6 1.6 0 0 1 3 1c0 2-3 4-3 4z', color:'#9c36b5', title:'내 진짜 겉바속촉 성격 유형', desc:'성격 · 너의 굽기 정도는?'},
+  {slug:'tongjang', icon:'M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3M16 13.5h.01', color:'#a87400', title:'내 통장이 텅장인 이유', desc:'돈 · 범인은 이 안에 있다'},
+  {slug:'drink', icon:'M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM16 11h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2M9 12v5M12 12v5M6 8a3 3 0 0 1 3-4 3 3 0 0 1 5 1 2.5 2.5 0 0 1 2 3', color:'#c2650a', title:'술자리에서 내 유형', desc:'성인용 · 안주 킬러인가 귀가 닌자인가'},
+  {slug:'some', icon:'M12 20S3.5 15 3.5 9.2A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.5 2.2C20.5 15 12 20 12 20zM12 7l-2 4 4 2.5-2 3.5', hot:true, color:'#ff3d74', title:'내가 썸 말아먹는 이유', desc:'연애 · 왜 항상 거기서 끝날까'},
+  {slug:'katok', icon:'M12 4c5 0 9 3.1 9 7s-4 7-9 7c-.9 0-1.7-.1-2.5-.3L5 20l1.2-3.6C4.2 15.1 3 13.200 3 11c0-3.900 4-7 9-7zM8 11h.01M12 11h.01M16 11h.01', color:'#ff7a1a', title:'연애할 때 내 카톡 유형', desc:'연애 · 알림 요정인가 비행기 모드인가'},
+  {slug:'crush', icon:'M12 20S3.5 15 3.5 9.2A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.5 2.2C20.5 15 12 20 12 20z', color:'#8b4dff', title:'짝사랑할 때 내 유형', desc:'연애 · 티 안 난다고 생각하지?'},
+  {slug:'receipt', icon:'M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21zM9 8h6M9 12h6M9 16h3', hot:true, color:'#0c9a6c', title:'2026 인생 영수증', desc:'올해 뭐 하고 살았는지 계산해 드림'},
+  {slug:'jachi', icon:'M3 11l9-7 9 7M5.5 9.5V20h13V9.500M10 20v-6h4v6', color:'#0c93b8', title:'자취방 생존 유형 테스트', desc:'너 자취하면 며칠 버팀?'},
+  {slug:'resolution', icon:'M6 21V4M6 4h12l-3 4 3 4H6', color:'#3366ff', title:'2027 나의 작심삼일 유형', desc:'1년권 끊기 전에 이것부터'},
+  {slug:'danto', icon:'M3 5h12v9H8l-4 3v-3H3zM18 9h3v9h-1v3l-4-3h-6v-1', color:'#ee4b36', title:'단톡방에서 나는 무슨 유형?', desc:'너 때문에 알림 끈 친구가 있을 수도'}
 ];

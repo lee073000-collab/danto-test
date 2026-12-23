@@ -33,7 +33,7 @@
 /* 예전 공유 링크(/?r=xxx)는 단톡방 테스트로 보냄 */
 if(new URLSearchParams(location.search).has('r')) location.replace('/danto/' + location.search);
 document.getElementById('list').innerHTML = TESTS.map(t => `
-  <a class="item" style="--t:${t.color}" href="/${t.slug}/"><b>${t.title}</b><span>${t.desc}</span></a>`).join('');
+  <a class="item" style="--t:${t.color}" href="/${t.slug}/"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${t.icon}"/></svg></i><div><b>${t.title}${t.hot ? ' <em>HOT</em>' : ''}</b><span>${t.desc}</span></div></a>`).join('');
 </script>
 <script src="/ads.js"></script>
 </body>
