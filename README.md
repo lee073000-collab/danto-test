@@ -3,7 +3,7 @@
 ## 새 테스트 추가 (폴더 없이 파일만)
 1. `danto.js`, `danto.html` 을 복사해 `새이름.js`, `새이름.html` 로 만든다. 주소는 `/새이름/` 이 된다.
 2. js 의 META, STATS, QUESTIONS, RESULTS 를 바꾼다. 결과 id 는 영문, 키는 STATS 개수만큼의 0/1.
-   각 축의 가중치 합은 홀수여야 동점이 없다.
+   15문항, 축마다 5문항(홀수라 동점 없음).
 3. html 의 title, description, og 태그, js 경로를 바꾼다.
 4. `og-새이름.png` (1200x630)를 넣는다.
 5. `tests.js` 맨 위에 한 줄 추가한다.

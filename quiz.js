@@ -3,7 +3,6 @@
 document.querySelector('main').innerHTML = `
   <section class="screen on" id="start">
     <div><h1>${META.titleHTML}</h1><p>${META.sub}</p></div>
-    <div class="crew" id="crew" aria-hidden="true"></div>
     <button class="btn primary" id="go">${META.startButton}</button>
     <a class="home" href="/">테스트 목록</a>
   </section>
@@ -24,28 +23,35 @@ const percent = ax => {
   return Math.round(y/n*100);
 };
 const $ = s => document.querySelector(s);
+document.documentElement.style.setProperty('--accent', META.color);
+/* 결과 8종 배경색 */
+const PALETTE = ['#ffd9e2','#ffe2c4','#fff0a8','#dcf5bd','#c6f1e2','#cde8ff','#e3dbff','#f9d6f4'];
+const tone = key => PALETTE[parseInt(key, 2)];
 let answers = [], current = null, shotURL = '', shotBlob = null, locked = false;
 const show = id => document.querySelectorAll('.screen').forEach(s => { s.classList.toggle('on', s.id === id); s.scrollTop = 0; });
 const baseURL = () => location.href.split(/[?#]/)[0];
-const resultURL = () => baseURL() + '?r=' + RESULTS[current].id;
+/* 영수증은 답 전체를 주소의 # 뒤에 담음 (# 뒤는 서버로 전송되지 않음) */
+const resultURL = () => baseURL() + (META.receipt ? '#a=' + answers.join('') : '?r=' + RESULTS[current].id);
+const won = n => n.toLocaleString('ko-KR') + '원';
+const items = () => QUESTIONS.map((x,i) => answers[i] ? x.ia : x.ib);
+const total = () => items().reduce((t,x) => t + x[2], 0);
+const receiptHTML = (r, shared) => `
+  <div class="card receipt" style="--c:${tone(current)}">
+    <p class="rtitle">${META.title}</p>
+    <p class="lead">${shared ? META.leadFriend : META.leadMine}</p>
+    <ul>${items().map(([n,c,p]) => `<li><span>${n}</span><em>×${c}</em><b>${won(p)}</b></li>`).join('')}</ul>
+    <div class="sum"><span>합계</span><b>${won(total())}</b></div>
+    <h2>${r.n}</h2><p class="tag">${r.tag}</p><p class="note">${r.d}<br>* ${r.l[0]} *</p>
+  </div>`;
 
-function bubble(html, mine){
-  const d = document.createElement('div');
-  d.className = 'msg pop' + (mine ? ' me' : '');
-  d.innerHTML = mine ? '<div class="bubble">'+html+'</div>' : '<div class="av">'+mascot(META.hostFace)+'</div><div><div class="bubble">'+html+'</div></div>';
-  $('#log').appendChild(d);
-  $('#log').scrollTop = $('#log').scrollHeight;
-}
 function render(){
   const i = answers.length, q = QUESTIONS[i];
-  $('#log').innerHTML = '';
-  if(i){ const p = QUESTIONS[i-1]; bubble(p.text); bubble(answers[i-1] ? p.a : p.b, true); }
-  bubble(q.text);
+  $('#log').innerHTML = '<p class="q">' + q.text + '</p>';
   $('#fill').style.width = i / QUESTIONS.length * 100 + '%';
   $('#count').textContent = (i+1) + '/' + QUESTIONS.length;
   const box = $('#choices'); box.innerHTML = '';
   const opts = [[1,q.a],[0,q.b]];
-  if(i % 2) opts.reverse();           // 보기 순서를 번갈아 배치
+  if(i % 2) opts.reverse();
   opts.forEach(([v,t]) => {
     const b = document.createElement('button'); b.textContent = t;
     b.onclick = () => pick(v); box.appendChild(b);
@@ -71,14 +77,14 @@ function score(){
 
 function showResult(key, shared){
   current = key; const r = RESULTS[key], good = RESULTS[r.good], bad = RESULTS[r.bad];
-  if(!shared) history.replaceState(null, '', '?r=' + r.id);
-  $('#result').innerHTML = `
-    <div class="card" style="--c:${r.c}">
+  if(!shared) history.replaceState(null, '', resultURL());
+  $('#result').innerHTML = (META.receipt ? receiptHTML(r, shared) : `
+    <div class="card" style="--c:${tone(key)}">
       <div class="lead">${shared ? META.leadFriend : META.leadMine}</div>
-      <div class="face">${mascot(r.face)}</div><h2>${r.n}</h2><div class="tag">${r.tag}</div>
+      <h2>${r.n}</h2><div class="tag">${r.tag}</div>
       <div class="box">${r.d}<ul>${r.l.map(x=>'<li>'+x+'</li>').join('')}</ul>${shared ? '' : '<div class="stats">'+STATS.map(([ax,nm])=>{const v=percent(ax);return `<div class="stat">${nm}<i style="--v:${v}%"></i><span>${v}%</span></div>`}).join('')+'</div>'}</div>
       <div class="match"><div>찰떡<b>${good.n}</b></div><div>상극<b>${bad.n}</b></div></div>
-    </div>
+    </div>`) + `
     ${shared ? '<button class="btn primary" data-act="retry">나도 해보기</button>' : ''}
     <button class="btn ${shared?'light':'primary'}" data-act="share">공유하기</button>
     <div class="row"><button class="btn light" data-act="save">결과 이미지 저장하기</button><button class="btn light" data-act="copy">링크 복사</button></div>
@@ -89,42 +95,49 @@ function showResult(key, shared){
   makeImage();
 }
 
-/* ===== 저장용 이미지 1080x1350 (X 타임라인에 잘 보이는 4:5) ===== */
+/* ===== 저장용 이미지 1080x1350 ===== */
 async function makeImage(){
   const key = current, r = RESULTS[key];
   try{ await Promise.race([Promise.all([
-    document.fonts.load("100px 'Black Han Sans'", r.n + META.title),
-    document.fonts.load("600 36px Pretendard", r.d + r.tag + r.l.join(''))
+    document.fonts.load("800 100px Pretendard", r.n + META.title),
+    document.fonts.load("500 40px Pretendard", r.d + r.tag + r.l.join(''))
   ]), new Promise(ok => setTimeout(ok, 2500))]); }catch(e){}
-  const face = new Image();
-  face.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(mascot(r.face));
-  try{ await face.decode(); }catch(e){}
   if(key !== current) return;
   const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350;
   const g = cv.getContext('2d');
   const F = (w,s) => g.font = w+' '+s+"px Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";
-  const D = s => g.font = s+"px 'Black Han Sans', Pretendard, sans-serif";
-  const rect = (x,y,w,h,rad,c) => { g.fillStyle=c; g.beginPath();
-    g.moveTo(x+rad,y); g.arcTo(x+w,y,x+w,y+h,rad); g.arcTo(x+w,y+h,x,y+h,rad); g.arcTo(x,y+h,x,y,rad); g.arcTo(x,y,x+w,y,rad); g.fill(); };
-  const text = (t,x,y,c) => { g.fillStyle=c||'#191c3a'; g.fillText(t,x,y); };
-  g.fillStyle = r.c; g.fillRect(0,0,1080,1350);
-  g.textAlign = 'center';
-  F(700,38); text(META.leadMine,540,100);
-  if(face.naturalWidth) g.drawImage(face,404,112,272,250);
-  D(112); g.fillStyle='#191c3a'; g.fillText(r.n,540,475,960);
-  F(700,42); text(r.tag,540,550);
-  rect(70,610,940,540,40,'#fff');
-  g.textAlign = 'left'; F(600,40);
-  let line = '', y = 715;
+  const text = (t,x,y,c,max) => { g.fillStyle=c||'#141414'; max ? g.fillText(t,x,y,max) : g.fillText(t,x,y); };
+  g.fillStyle = '#fff'; g.fillRect(0,0,1080,1350);
+  g.fillStyle = tone(key);
+  if(META.receipt){ g.fillRect(0,0,1080,1350); g.fillStyle='#fff'; g.fillRect(50,40,980,1270); } else g.fillRect(0,0,1080,470);
+  if(META.receipt){
+    const dash = y => { g.setLineDash([10,8]); g.strokeStyle='#999'; g.lineWidth=2; g.beginPath(); g.moveTo(90,y); g.lineTo(990,y); g.stroke(); };
+    g.textAlign='center'; F(800,56); text(META.title,540,110);
+    F(500,30); text(META.leadMine,540,165,'#8a8a8e'); dash(205);
+    let y = 260;
+    for(const [n,c,p] of items()){
+      F(500,30); g.textAlign='left'; text(n,90,y,'#141414',480); g.textAlign='right'; text('×'+c,700,y,'#8a8a8e'); text(won(p),990,y); y += 44;
+    }
+    dash(y-20); y += 50;
+    F(800,48); g.textAlign='left'; text('합계',90,y); g.textAlign='right'; text(won(total()),990,y); dash(y+40);
+    g.textAlign='center'; F(800,76); text(r.n,540,y+150,'#141414',900);
+    F(500,38); text(r.tag,540,y+215,'#141414',900); F(500,30); text('* '+r.l[0]+' *',540,y+280,'#8a8a8e');
+  } else {
+  F(500,40); text(META.leadMine,90,170,'#444');
+  F(800,112); text(r.n,90,310,'#141414',900);
+  F(500,46); text(r.tag,90,400,'#141414',900);
+  
+  F(500,42);
+  let line = '', y = 580;
   for(const word of r.d.split(' ')){
     const next = line ? line+' '+word : word;
-    if(g.measureText(next).width > 840){ text(line,120,y); y += 66; line = word; } else line = next;
+    if(g.measureText(next).width > 900){ text(line,90,y); y += 68; line = word; } else line = next;
   }
-  text(line,120,y); y += 100;
-  for(const item of r.l){ text('✓',120,y,'#3b46f1'); text(item,170,y); y += 76; }
-  g.textAlign = 'center';
-  F(600,32); text('찰떡 ' + RESULTS[r.good].n + '   |   상극 ' + RESULTS[r.bad].n, 540, 1215);
-  D(46); g.fillStyle='#191c3a'; g.fillText(META.title,540,1292,960);
+  text(line,90,y); y += 110;
+  for(const item of r.l){ text('· ' + item,90,y); y += 74; }
+  F(500,34); text('찰떡 ' + RESULTS[r.good].n + '   상극 ' + RESULTS[r.bad].n, 90, 1170, '#8a8a8e', 900);
+  F(800,40); text(META.title,90,1250,META.color,900);
+  }
   shotURL = cv.toDataURL('image/png');
   cv.toBlob(b => { if(key === current) shotBlob = b; });
 }
@@ -174,11 +187,9 @@ $('#result').onclick = e => {
   if(act === 'retry'){ history.replaceState(null,'',location.pathname); answers = []; show('start'); }
 };
 
-$('#crew').innerHTML = Object.entries(RESULTS).map(([k,r])=>`<figure style="--c:${r.c}">${mascot(k)}</figure>`).join('');
-
-$('#crew').innerHTML = Object.values(RESULTS).map(r=>`<figure style="--c:${r.c}">${mascot(r.face)}</figure>`).join('');
-
 /* 공유 링크(?r=xxx)로 들어온 경우 */
 const rid = new URLSearchParams(location.search).get('r');
 const found = Object.keys(RESULTS).find(k => RESULTS[k].id === rid);
-if(found) showResult(found, true);
+if(found && !META.receipt) showResult(found, true);
+const bits = (location.hash.match(/^#a=([01]+)$/) || [])[1];
+if(META.receipt && bits && bits.length === QUESTIONS.length){ answers = [...bits].map(Number); showResult(score(), true); }
