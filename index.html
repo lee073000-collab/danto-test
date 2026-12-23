@@ -3,28 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>단톡방에서 나는 무슨 유형?</title>
-<meta name="description" content="10문항 1분컷. 너 단톡방에서 무슨 캐릭터임?">
+<title>1분 테스트 모음</title>
+<meta name="description" content="친구한테 보내기 좋은 1분 유형 테스트 모음">
 <meta property="og:type" content="website">
-<meta property="og:title" content="단톡방에서 나는 무슨 유형?">
-<meta property="og:description" content="10문항 1분컷. 너 단톡방에서 무슨 캐릭터임?">
-<meta property="og:url" content="https://danto-test.vercel.app/danto/">
-<meta property="og:image" content="https://danto-test.vercel.app/danto/og.png">
+<meta property="og:title" content="1분 테스트 모음">
+<meta property="og:description" content="친구한테 보내기 좋은 1분 유형 테스트 모음">
+<meta property="og:url" content="https://danto-test.vercel.app/">
+<meta property="og:image" content="https://danto-test.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#dfe4ff">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-<link rel="stylesheet" href="/assets/common.css">
+<link rel="stylesheet" href="/common.css">
 </head>
 <body>
 <div id="app">
   <div class="ad" id="ad-top"></div>
-  <main></main>
+  <div class="scroll">
+    <h1>1분 테스트 모음</h1>
+    <p class="sub">결과 나오면 친구한테 안 보내고 못 배김</p>
+    <div id="list"></div>
+    <footer>재미로 만든 테스트예요. 과학적 진단이 아니에요.<br><a href="/privacy/">개인정보처리방침</a></footer>
+  </div>
   <div class="ad" id="ad-bottom"></div>
 </div>
-<script src="/assets/mascot.js"></script>
-<script src="/danto/data.js"></script>
-<script src="/assets/quiz.js"></script>
-<script src="/assets/ads.js"></script>
+<script src="/mascot.js"></script>
+<script src="/tests.js"></script>
+<script>
+/* 예전 공유 링크(/?r=xxx)는 단톡방 테스트로 보냄 */
+if(new URLSearchParams(location.search).has('r')) location.replace('/danto/' + location.search);
+document.getElementById('list').innerHTML = TESTS.map(t => `
+  <a class="item" href="/${t.slug}/"><div class="thumb" style="--c:${t.color}">${mascot(t.face)}</div>
+  <div><b>${t.title}</b><span>${t.desc}</span></div></a>`).join('');
+</script>
+<script src="/ads.js"></script>
 </body>
 </html>
